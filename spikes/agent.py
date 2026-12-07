@@ -3,19 +3,20 @@ Tiny triage agent: the seed of VitalShield.
 LLM + loop + tools, no framework.
 
 Setup:
-    pip install openai
-    export OPENAI_API_KEY=sk-...
-    python agent.py
+    pip install -r requirements.txt
+    export GEMINI_API_KEY=...   # or: set -a && source .env && set +a
+    .venv/bin/python agent.py
 """
 import json
+import os
+
 from openai import OpenAI
 
-import os
 client = OpenAI(
     api_key=os.environ["GEMINI_API_KEY"],
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
-MODEL = "gemini-2.5-flash"         # reads OPENAI_API_KEY from your environment
+MODEL = "gemini-2.5-flash"   # free tier, OpenAI-compatible endpoint
 # MODEL = "gpt-4o-mini"      # cheap and good enough for learning
 MAX_STEPS = 5              # safety stop so the loop can't run forever
 
