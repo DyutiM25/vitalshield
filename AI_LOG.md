@@ -12,10 +12,9 @@
   so an actively exploited RCE there is still P2.
 - **Fix planned:** Floor rule (KEV-listed CVEs never below P2) and a runs_in_ci signal.
 
-## 2026-12-07: Nondeterminism test
-- **Test:** Ran the same question (Log4Shell in tests/load-test/pom.xml) twice with no changes.
-- **AI result:** P3 on the first run, P2 on the second.
-- **My judgment:** The priority isn't stable between runs, so the LLM can't be the
-  source of truth for the score. P2 is the correct answer here.
-- **Fix planned:** Compute the priority score in code from the tool results; the
-  model only explains it.
+## 2026-12-07: Nondeterminism + tool description test
+- **Test:** Vague tool description ("a tool"), same load-test input.
+- **Result:** Model still called the tool (the name and system prompt gave enough context).
+  Priority came back P2 this time vs P3 on the previous identical run.
+- **Takeaway:** LLM priority is not stable run to run. Plan: temperature=0,
+  compute the score in code from tool facts, LLM only explains. Run evals multiple times.
